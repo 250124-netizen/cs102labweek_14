@@ -1,0 +1,53 @@
+#include <iostream>
+
+using namespace std;
+
+int countCharacters(const char* words[], int n, const char* chars) {
+    int have[26] = {0};
+    for (const char* c = chars; *c != '\0'; c++) {
+        have[*c - 'a']++;
+    }
+
+    int totalLength = 0;
+
+    for (int i = 0; i < n; i++) {
+        int need[26] = {0};
+        int len = 0;
+        bool good = true;
+
+        for (const char* c = words[i]; *c != '\0'; c++) {
+            int idx = *c - 'a';
+            need[idx]++;
+            if (need[idx] > have[idx]) {
+                good = false;
+                break;
+            }
+            len++;
+        }
+
+        if (good) {
+            totalLength += len;
+        }
+    }
+
+    return totalLength;
+}
+
+int main() {
+    int n;
+    cin >> n;
+
+    char storage[1000][101];
+    const char* words[1000];
+
+    for (int i = 0; i < n; i++) {
+        cin >> storage[i];
+        words[i] = storage[i];
+    }
+
+    char chars[101];
+    cin >> chars;
+
+    cout << countCharacters(words, n, chars) << "\n";
+    return 0;
+}
